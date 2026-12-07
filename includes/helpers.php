@@ -1,6 +1,6 @@
 <?php
 
-/* Hàm dùng chung: escape HTML, icon SVG, thẻ tin đăng */
+/* Hàm dùng chung: escape HTML, icon SVG */
 
 function e($value)
 {
@@ -45,38 +45,3 @@ function icon($name, $size = 20)
         . ' aria-hidden="true">' . $paths[$name] . '</svg>';
 }
 
-function format_gia($gia)
-{
-    return number_format((float) $gia, 0, ",", ".");
-}
-
-function render_listing_card($row)
-{
-    ?>
-    <article class="listing">
-        <div class="listing-media">
-            <?php if (!empty($row["hinh_dai_dien"])): ?>
-                <img src="<?php echo e($row["hinh_dai_dien"]); ?>"
-                     alt="<?php echo e($row["tieu_de"]); ?>" loading="lazy">
-            <?php else: ?>
-                <?php echo icon("image", 36); ?>
-            <?php endif; ?>
-        </div>
-        <div class="listing-body">
-            <p class="listing-price">
-                <?php echo format_gia($row["gia_thue"]); ?> đ<span>/tháng</span>
-            </p>
-            <h3 class="listing-title">
-                <a href="chi_tiet_tin.php?ma_tin=<?php echo (int) $row["ma_tin"]; ?>">
-                    <?php echo e($row["tieu_de"]); ?>
-                </a>
-            </h3>
-            <p class="listing-meta">
-                <?php echo icon("pin", 16); ?>
-                <?php echo e($row["quan_huyen"]); ?>, <?php echo e($row["thanh_pho"]); ?>
-            </p>
-            <p class="listing-address"><?php echo e($row["dia_chi"]); ?></p>
-        </div>
-    </article>
-    <?php
-}

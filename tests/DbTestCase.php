@@ -110,35 +110,4 @@ abstract class DbTestCase extends TestCase
         $stmt->execute();
         $stmt->close();
     }
-
-    protected function createListing(int $ownerId): int
-    {
-        $title = 'Phòng trọ test';
-        $desc = 'Mô tả';
-        $addr = '1 Đường Test';
-        $city = 'Nha Trang';
-        $district = 'Test';
-        $price = 3000000;
-
-        $stmt = $this->conn->prepare(
-            'INSERT INTO tin_cho_thue (tieu_de, mo_ta, dia_chi, thanh_pho, quan_huyen, gia_thue, ma_nguoi_dang)
-             VALUES (?, ?, ?, ?, ?, ?, ?)'
-        );
-        $stmt->bind_param('sssssdi', $title, $desc, $addr, $city, $district, $price, $ownerId);
-        $stmt->execute();
-        $id = (int) $this->conn->insert_id;
-        $stmt->close();
-        return $id;
-    }
-
-    /** @return int[] */
-    protected function listingIdsOf(int $ownerId): array
-    {
-        $stmt = $this->conn->prepare('SELECT ma_tin FROM tin_cho_thue WHERE ma_nguoi_dang = ? ORDER BY ma_tin');
-        $stmt->bind_param('i', $ownerId);
-        $stmt->execute();
-        $ids = array_map(static fn ($r) => (int) $r['ma_tin'], $stmt->get_result()->fetch_all(MYSQLI_ASSOC));
-        $stmt->close();
-        return $ids;
-    }
 }

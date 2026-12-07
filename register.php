@@ -429,12 +429,12 @@ include "includes/head.php";
                 <label class="choice">
                     <input type="radio" name="ma_vai_tro" value="5" required
                         <?php echo ($_POST["ma_vai_tro"] ?? "") == 5 ? "checked" : ""; ?>>
-                    <span class="choice-box">Thuê nhà<small>Tìm và xem tin</small></span>
+                    <span class="choice-box">Thuê nhà<small>Vai trò RENTER</small></span>
                 </label>
                 <label class="choice">
                     <input type="radio" name="ma_vai_tro" value="4"
                         <?php echo ($_POST["ma_vai_tro"] ?? "") == 4 ? "checked" : ""; ?>>
-                    <span class="choice-box">Cho thuê nhà<small>Đăng tin cho thuê</small></span>
+                    <span class="choice-box">Cho thuê nhà<small>Vai trò LANDLORD</small></span>
                 </label>
             </div>
         </div>

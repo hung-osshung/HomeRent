@@ -97,13 +97,13 @@ final class AccessControlTest extends DbTestCase
      */
     public function testLockedAccountHasNoPermission(): void
     {
-        $this->loginAs($this->createUser('ADMIN', 'BI_KHOA'));
+        $this->loginAs($this->createUser('ADMIN', 'KHOA'));
 
         $this->assertFalse(kiemTraQuyen('QUAN_LY_VAI_TRO'));
     }
 
     // Nhánh bị từ chối của yeuCauQuyen() gọi header() + exit() nên PHPUnit không kiểm tra
-    // tự động được. Kiểm thử THỦ CÔNG trên trình duyệt:
-    //   - Chưa đăng nhập, mở dang_tin.php        -> chuyển về login.php
-    //   - Đăng nhập RENTER, mở dang_tin.php      -> chuyển về index.php
+    // tự động được. Cần kiểm thử THỦ CÔNG trên trình duyệt:
+    //   - Chưa đăng nhập, yêu cầu THEM_TIN        -> chuyển về login.php
+    //   - Đăng nhập RENTER, yêu cầu THEM_TIN      -> chuyển về index.php
 }

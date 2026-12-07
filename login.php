@@ -257,7 +257,7 @@ include "includes/head.php";
     </a>
 
     <h1>Đăng nhập</h1>
-    <p class="auth-sub">Đăng nhập để xem chi tiết tin và liên hệ chủ nhà.</p>
+    <p class="auth-sub">Đăng nhập vào hệ thống.</p>
 
     <?php if ($message != ""): ?>
         <div class="alert alert-error" role="alert"><?php echo e($message); ?></div>

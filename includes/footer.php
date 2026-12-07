@@ -5,12 +5,8 @@ $da_dang_nhap_footer = isset($_SESSION["ma_nguoi_dung"]);
     <div class="container footer-inner">
         <div>
             <p class="footer-brand">HomeRent</p>
-            <p class="footer-text">Tìm và cho thuê nhà, phòng trọ tại Đà Nẵng.</p>
+            <p class="footer-text">Module phân quyền người dùng.</p>
         </div>
-        <nav class="footer-links" aria-label="Liên kết cuối trang">
-            <a href="tim_nha.php">Tìm nhà</a>
-            <a href="trung_tam_ho_tro.php">Trung tâm hỗ trợ</a>
-        </nav>
     </div>
     <div class="container footer-copy">© 2026 HomeRent</div>
 </footer>
